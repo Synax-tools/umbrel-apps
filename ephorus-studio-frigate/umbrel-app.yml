@@ -1,0 +1,24 @@
+manifestVersion: 1
+id: ephorus-studio-frigate
+category: automation
+name: Studio Frigate
+version: "1.0.0"
+tagline: Opens Frigate on the Mac Studio
+description: >-
+  Shortcut to the Frigate NVR that runs on the Mac Studio since Dec 29, 2026.
+  On the home network it opens the Studio's LAN address. Over Tailscale it opens
+  the Studio's Tailscale address. It holds no data and runs no cameras.
+releaseNotes: ""
+developer: Ephorus Inc.
+website: https://frigate.video
+dependencies: []
+repo: https://frigate.video
+support: https://frigate.video
+port: 5014
+gallery: []
+path: ""
+defaultUsername: ""
+defaultPassword: ""
+submitter: Ephorus Inc.
+submission: https://frigate.video
+icon: https://raw.githubusercontent.com/getumbrel/umbrel-apps-gallery/master/frigate/icon.svg
