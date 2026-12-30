@@ -1,0 +1,37 @@
+version: "3.7"
+
+# Studio Frigate: a shortcut tile that opens the Frigate NVR on the Mac Studio.
+# It holds no data and runs no cameras.
+# Umbrel opened at umbrel.local or 192.168.50.x -> Studio LAN address.
+# Anything else (Tailscale IP or name) -> Studio Tailscale address.
+
+services:
+  app_proxy:
+    environment:
+      APP_HOST: ephorus-studio-frigate_web_1
+      APP_PORT: 8080
+      PROXY_AUTH_ADD: "false"
+
+  web:
+    image: nginx:1.27-alpine
+    restart: on-failure
+    command:
+      - /bin/sh
+      - -c
+      - |
+        cat > /etc/nginx/conf.d/default.conf <<'EOF'
+        map $$http_x_forwarded_host $$reqhost {
+          ""                 $$http_host;
+          default            $$http_x_forwarded_host;
+        }
+        map $$reqhost $$studio {
+          default            http://100.71.81.112:8971;
+          ~^umbrel\.local    http://192.168.50.79:8971;
+          ~^192\.168\.50\.   http://192.168.50.79:8971;
+        }
+        server {
+          listen 8080;
+          location / { return 302 $$studio$$request_uri; }
+        }
+        EOF
+        exec nginx -g 'daemon off;'
